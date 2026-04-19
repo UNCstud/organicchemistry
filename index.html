@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Chemistry — Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d0d0f; --surface:#17171a; --surface2:#1e1e23;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12);
+  --text:#f0eff5; --muted:#7a7a8c; --muted2:#4a4a5a;
+  --teal:#14b8a6; --teal-light:#5eead4; --teal-dim:rgba(20,184,166,0.15);
+  --orange:#e8622a; --orange-dim:rgba(232,98,42,0.15);
+  --green:#2de07e; --green-dim:rgba(45,224,126,0.12);
+  --red:#f05454; --red-dim:rgba(240,84,84,0.12);
+  --amber:#f0a832; --blue:#60a5fa; --blue-dim:rgba(96,165,250,0.15);
+  --purple:#7c6ef7; --purple-light:#a89cf9; --purple-dim:rgba(124,110,247,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.5;}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+/* LANDING */
+.hero{padding:5rem 0 3rem;text-align:center;}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:.5px solid var(--border2);border-radius:100px;padding:6px 16px 6px 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:2rem;}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,7vw,5rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:1rem;}
+.hero h1 span{color:var(--teal-light);}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:500px;margin:0 auto 3rem;line-height:1.6;}
+.stats{display:flex;justify-content:center;gap:3rem;margin-bottom:4rem;}
+.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--teal-light);}
+.stat-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;font-family:'Syne',sans-serif;font-weight:600;}
+.section-lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:1.25rem;}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-bottom:5rem;}
+@media(max-width:800px){.cards{grid-template-columns:1fr;}}
+.game-card{background:var(--surface);border:.5px solid var(--border);border-radius:18px;padding:1.75rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+.game-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.cg-learn{position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--teal-dim);filter:blur(60px);pointer-events:none;}
+.cg-name{position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--orange-dim);filter:blur(60px);pointer-events:none;}
+.cg-rxn{position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--blue-dim);filter:blur(60px);pointer-events:none;}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;}
+.card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.icon-learn{background:var(--teal-dim);}
+.icon-name{background:var(--orange-dim);}
+.icon-rxn{background:var(--blue-dim);}
+.card-badge{font-size:10px;font-family:'Syne',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:.5px solid;}
+.badge-learn{color:var(--teal-light);border-color:rgba(20,184,166,.3);background:var(--teal-dim);}
+.badge-name{color:#f0a054;border-color:rgba(232,98,42,.3);background:var(--orange-dim);}
+.badge-rxn{color:var(--blue);border-color:rgba(96,165,250,.3);background:var(--blue-dim);}
+.game-card h2{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem;}
+.game-card p{font-size:.875rem;color:var(--muted);line-height:1.55;margin-bottom:1.5rem;}
+.card-stats{display:flex;gap:1.5rem;margin-bottom:1.5rem;}
+.cs-num{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;}
+.cs-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);font-family:'Syne',sans-serif;margin-top:1px;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.75rem;}
+.tag{font-size:11px;padding:4px 10px;border-radius:100px;border:.5px solid var(--border2);color:var(--muted);background:var(--surface2);}
+.launch-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-weight:600;font-size:.875rem;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;transition:opacity .15s,transform .15s;}
+.launch-btn:hover{opacity:.88;transform:translateY(-1px);}
+.btn-learn{background:var(--teal);color:#fff;}
+.btn-name{background:var(--orange);color:#fff;}
+.btn-rxn{background:var(--blue);color:#000;}
+
+/* NAV */
+.game-nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2rem;border-bottom:.5px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10;}
+.nav-back{font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:color .15s;}
+.nav-back:hover{color:var(--text);}
+.nav-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;}
+.nav-score{font-size:13px;font-family:'Syne',sans-serif;font-weight:600;}
+
+/* LEARN SECTION */
+.learn-wrap{max-width:960px;margin:0 auto;padding:2rem;}
+.learn-tabs{display:flex;gap:6px;margin-bottom:2rem;flex-wrap:wrap;}
+.ltab{padding:9px 20px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;}
+.ltab:hover{color:var(--text);}
+.ltab.active{border-color:var(--teal);background:var(--teal-dim);color:var(--teal-light);font-weight:500;}
+.ltab-panel{display:none;}
+.ltab-panel.active{display:block;}
+
+/* Functional group cards */
+.fg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;}
+.fg-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:1.25rem;transition:border-color .2s;}
+.fg-card:hover{border-color:var(--border2);}
+.fg-label{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-light);margin-bottom:.5rem;}
+.fg-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem;}
+.fg-suffix{font-size:12px;color:var(--muted);margin-bottom:.75rem;}
+.fg-struct{margin-bottom:.75rem;min-height:55px;display:flex;align-items:center;}
+.fg-desc{font-size:12.5px;color:var(--muted);line-height:1.55;}
+.fg-example{margin-top:.6rem;padding:.5rem .75rem;background:var(--surface2);border-radius:8px;font-size:12px;}
+.fg-example span{color:var(--teal-light);font-family:'Syne',sans-serif;font-weight:600;}
+
+/* Naming steps */
+.steps-grid{display:flex;flex-direction:column;gap:1.5rem;}
+.step-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:1.5rem;position:relative;overflow:hidden;}
+.step-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:rgba(20,184,166,.1);position:absolute;top:.5rem;right:1rem;}
+.step-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--teal-light);margin-bottom:.4rem;}
+.step-body{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.step-body strong{color:var(--text);}
+.step-example{margin-top:.75rem;padding:.65rem 1rem;background:var(--surface2);border-radius:8px;border-left:2px solid var(--teal);font-size:13px;color:#c5f5ec;line-height:1.6;}
+.name-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:.75rem;}
+.name-table th{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);padding:6px 10px;border-bottom:.5px solid var(--border2);text-align:left;}
+.name-table td{padding:7px 10px;border-bottom:.5px solid var(--border);color:var(--muted);}
+.name-table td:first-child{color:var(--teal-light);font-family:'Syne',sans-serif;font-weight:600;}
+
+/* Reactions learn */
+.rxn-cards{display:flex;flex-direction:column;gap:1rem;}
+.rxn-learn-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:1.4rem;}
+.rxn-type-badge{display:inline-block;font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:.6rem;}
+.rtb-add{color:var(--blue);background:var(--blue-dim);border:.5px solid rgba(96,165,250,.3);}
+.rtb-sub{color:#f0a054;background:var(--orange-dim);border:.5px solid rgba(232,98,42,.3);}
+.rtb-elim{color:var(--purple-light);background:var(--purple-dim);border:.5px solid rgba(124,110,247,.3);}
+.rtb-ox{color:var(--green);background:var(--green-dim);border:.5px solid rgba(45,224,126,.2);}
+.rtb-cond{color:var(--amber);background:rgba(240,168,50,.1);border:.5px solid rgba(240,168,50,.2);}
+.rxn-learn-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+.rxn-learn-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:.5rem;}
+.rxn-equation{font-family:'DM Sans',monospace;font-size:13px;padding:.6rem 1rem;background:var(--surface2);border-radius:8px;border-left:2px solid var(--blue);color:#c5e3f9;line-height:1.8;margin-top:.4rem;}
+.rxn-tip{font-size:12px;color:var(--amber);margin-top:.5rem;padding:.4rem .75rem;background:rgba(240,168,50,.08);border-radius:6px;}
+
+/* QUIZ */
+.selector-wrap{max-width:820px;margin:0 auto;padding:2rem;}
+.sel-heading{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:.4rem;}
+.sel-sub{font-size:.875rem;color:var(--muted);margin-bottom:2rem;}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px;margin-bottom:1.5rem;}
+.topic-card{background:var(--surface);border:.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;cursor:pointer;transition:border-color .15s,background .15s;}
+.topic-card:hover{border-color:var(--border2);}
+.topic-card.sel-name{border-color:var(--orange);background:var(--orange-dim);}
+.topic-card.sel-rxn{border-color:var(--blue);background:var(--blue-dim);}
+.tc-code{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.08em;margin-bottom:3px;}
+.tc-name-name{color:#f0a054;}
+.tc-name-rxn{color:var(--blue);}
+.tc-nm{font-size:12.5px;color:var(--text);line-height:1.3;}
+.tc-count{font-size:11px;color:var(--muted2);margin-top:3px;}
+.mode-row{display:flex;gap:8px;margin-bottom:1.75rem;}
+.mode-btn{padding:8px 18px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;}
+.mode-btn.active-name{border-color:var(--orange);background:var(--orange-dim);color:#f0a054;font-weight:500;}
+.mode-btn.active-rxn{border-color:var(--blue);background:var(--blue-dim);color:var(--blue);font-weight:500;}
+.sel-controls{display:flex;align-items:center;gap:10px;margin-top:1.5rem;flex-wrap:wrap;}
+.ctrl-btn{padding:10px 22px;border-radius:9px;border:.5px solid var(--border2);background:var(--surface);color:var(--muted);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;}
+.ctrl-btn:hover{color:var(--text);}
+.ctrl-btn:disabled{opacity:.35;cursor:not-allowed;}
+.start-name{background:var(--orange)!important;color:#fff!important;border-color:var(--orange)!important;font-weight:600;}
+.start-rxn{background:var(--blue)!important;color:#000!important;border-color:var(--blue)!important;font-weight:600;}
+.sel-count-text{font-size:13px;color:var(--muted);}
+.quiz-wrap{max-width:640px;margin:0 auto;padding:2rem;}
+.prog-bar-bg{height:3px;background:var(--surface2);border-radius:2px;margin-bottom:2rem;}
+.prog-bar-fill{height:3px;border-radius:2px;transition:width .4s ease;}
+.pb-name{background:var(--orange);}
+.pb-rxn{background:var(--blue);}
+.q-meta-tag{font-size:10px;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;}
+.qm-name{color:#f0a054;}
+.qm-rxn{color:var(--blue);}
+.q-text{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:600;line-height:1.45;margin-bottom:1.5rem;color:var(--text);}
+.choices{display:flex;flex-direction:column;gap:8px;}
+.choice-btn{background:var(--surface);border:.5px solid var(--border2);border-radius:10px;padding:13px 16px;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);transition:border-color .15s,background .15s;line-height:1.4;}
+.choice-btn:hover:not(:disabled){border-color:var(--border);background:var(--surface2);}
+.choice-btn.correct{border-color:var(--green)!important;background:var(--green-dim)!important;color:var(--green);}
+.choice-btn.wrong{border-color:var(--red)!important;background:var(--red-dim)!important;color:var(--red);}
+.choice-btn:disabled{cursor:default;}
+.feedback-box{margin-top:1rem;padding:1rem 1.25rem;border-radius:10px;font-size:14px;line-height:1.55;display:none;}
+.fb-correct{background:var(--green-dim);border:.5px solid rgba(45,224,126,.2);color:#6ef0a8;}
+.fb-wrong{background:rgba(240,168,50,.1);border:.5px solid rgba(240,168,50,.2);color:var(--amber);}
+.next-btn{margin-top:1.25rem;padding:11px 26px;border-radius:10px;border:none;font-family:'Syne',sans-serif;font-weight:600;font-size:14px;cursor:pointer;display:none;transition:opacity .15s;}
+.next-btn:hover{opacity:.85;}
+.nb-name{background:var(--orange);color:#fff;}
+.nb-rxn{background:var(--blue);color:#000;}
+.fc-card{background:var(--surface);border:.5px solid var(--border2);border-radius:14px;padding:1.5rem;margin-top:.5rem;cursor:pointer;}
+.fc-hint{font-size:12px;color:var(--muted);margin-top:.75rem;}
+.fc-answer{display:none;margin-top:1rem;padding:1rem;background:var(--surface2);border-radius:8px;font-size:14px;color:#c5e3f9;line-height:1.6;border-left:2px solid var(--teal);}
+.fc-btns{display:flex;gap:8px;margin-top:1rem;display:none;}
+.fc-btn{flex:1;padding:10px;border-radius:8px;border:none;font-family:'Syne',sans-serif;font-weight:600;font-size:13px;cursor:pointer;}
+.fc-got{background:var(--green-dim);color:var(--green);border:.5px solid rgba(45,224,126,.2);}
+.fc-miss{background:var(--red-dim);color:var(--red);border:.5px solid rgba(240,84,84,.2);}
+.results-wrap{max-width:520px;margin:0 auto;padding:4rem 2rem;text-align:center;}
+.result-pct{width:110px;height:110px;border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;}
+.rp-great{background:var(--green-dim);color:var(--green);border:1px solid rgba(45,224,126,.2);}
+.rp-ok{background:rgba(240,168,50,.1);color:var(--amber);border:1px solid rgba(240,168,50,.2);}
+.rp-low{background:var(--red-dim);color:var(--red);border:1px solid rgba(240,84,84,.2);}
+.results-wrap h2{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;margin-bottom:.5rem;}
+.results-wrap p{color:var(--muted);font-size:14px;margin-bottom:2rem;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2rem;}
+.rs{background:var(--surface);border:.5px solid var(--border);border-radius:10px;padding:1rem;}
+.rs-n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;}
+.rs-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-top:3px;font-family:'Syne',sans-serif;}
+.result-btns{display:flex;gap:10px;justify-content:center;}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING ══ -->
+<div id="landing">
+<div class="wrap">
+  <div class="hero">
+    <div class="pill"><span class="pill-dot"></span>Organic Chemistry</div>
+    <h1>Orgo, <span>demystified.</span></h1>
+    <p>Learn functional groups and line structures, practice IUPAC naming, and master organic reaction mechanisms — all in one place.</p>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-lbl">Functional Groups</div></div>
+      <div class="stat-item"><div class="stat-num" id="total-q">—</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Modes</div></div>
+    </div>
+  </div>
+  <div class="section-lbl">Choose a mode</div>
+  <div class="cards">
+    <div class="game-card">
+      <div class="cg-learn"></div>
+      <div class="card-top"><div class="card-icon icon-learn">📖</div><span class="card-badge badge-learn">Reference</span></div>
+      <h2>Learn</h2>
+      <p>Explore every functional group with real line-angle structures, step-by-step naming guides, and a full reactions overview.</p>
+      <div class="tags"><span class="tag">Functional Groups</span><span class="tag">IUPAC Steps</span><span class="tag">Reactions</span></div>
+      <button class="launch-btn btn-learn" onclick="openLearn()">Open Reference →</button>
+    </div>
+    <div class="game-card">
+      <div class="cg-name"></div>
+      <div class="card-top"><div class="card-icon icon-name">🔤</div><span class="card-badge badge-name">Quiz</span></div>
+      <h2>Naming Game</h2>
+      <p>IUPAC naming, suffix identification, substituent rules, ring systems, and stereochemistry — multiple choice and flashcard modes.</p>
+      <div class="card-stats"><div class="cs"><div class="cs-num" id="name-q-count">—</div><div class="cs-lbl">Questions</div></div></div>
+      <div class="tags"><span class="tag">Alkanes</span><span class="tag">Functional Groups</span><span class="tag">Substituents</span></div>
+      <button class="launch-btn btn-name" onclick="openGame('name')">Launch Quiz →</button>
+    </div>
+    <div class="game-card">
+      <div class="cg-rxn"></div>
+      <div class="card-top"><div class="card-icon icon-rxn">⚗️</div><span class="card-badge badge-rxn">Quiz</span></div>
+      <h2>Reactions Game</h2>
+      <p>SN1, SN2, E1, E2, addition, oxidation, esterification, Markovnikov's rule, and more — predict products and identify mechanisms.</p>
+      <div class="card-stats"><div class="cs"><div class="cs-num" id="rxn-q-count">—</div><div class="cs-lbl">Questions</div></div></div>
+      <div class="tags"><span class="tag">Addition</span><span class="tag">SN1 / SN2</span><span class="tag">Oxidation</span></div>
+      <button class="launch-btn btn-rxn" onclick="openGame('rxn')">Launch Quiz →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ LEARN SECTION ══ -->
+<div id="learn-screen" style="display:none">
+  <nav class="game-nav">
+    <button class="nav-back" onclick="backToLanding()">← Back</button>
+    <span class="nav-title" style="color:var(--teal-light)">Organic Chemistry Reference</span>
+    <span></span>
+  </nav>
+  <div class="learn-wrap">
+    <div class="learn-tabs">
+      <button class="ltab active" onclick="switchTab('fg')">Functional Groups</button>
+      <button class="ltab" onclick="switchTab('naming')">Naming Steps</button>
+      <button class="ltab" onclick="switchTab('reactions')">Reaction Types</button>
+    </div>
+
+    <!-- TAB: Functional Groups -->
+    <div class="ltab-panel active" id="tab-fg">
+      <div class="fg-grid" id="fg-grid"></div>
+    </div>
+
+    <!-- TAB: Naming Steps -->
+    <div class="ltab-panel" id="tab-naming">
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div>
+          <div class="step-title">Find the Longest Carbon Chain</div>
+          <div class="step-body">Identify the longest continuous chain of carbon atoms — this is the <strong>parent chain</strong>. Count each carbon to determine the prefix. If there are ties, pick the chain with the most substituents.
+          <table class="name-table"><tr><th>Carbons</th><th>Prefix</th><th>Carbons</th><th>Prefix</th></tr>
+          <tr><td>1</td><td>meth-</td><td>6</td><td>hex-</td></tr>
+          <tr><td>2</td><td>eth-</td><td>7</td><td>hept-</td></tr>
+          <tr><td>3</td><td>prop-</td><td>8</td><td>oct-</td></tr>
+          <tr><td>4</td><td>but-</td><td>9</td><td>non-</td></tr>
+          <tr><td>5</td><td>pent-</td><td>10</td><td>dec-</td></tr></table></div>
+          <div class="step-example">Example: A chain of 6 carbons → <strong>hex</strong>ane</div>
+        </div>
+        <div class="step-card"><div class="step-num">2</div>
+          <div class="step-title">Identify the Principal Functional Group → Suffix</div>
+          <div class="step-body">The highest-priority functional group determines the <strong>suffix</strong>. Priority order (highest → lowest): carboxylic acid > ester > amide > aldehyde > ketone > alcohol > amine > alkene > alkyne > alkane.
+          <table class="name-table"><tr><th>Group</th><th>Suffix</th><th>Example</th></tr>
+          <tr><td>Carboxylic acid</td><td>-oic acid</td><td>propanoic acid</td></tr>
+          <tr><td>Ester</td><td>-oate</td><td>methyl propanoate</td></tr>
+          <tr><td>Amide</td><td>-amide</td><td>propanamide</td></tr>
+          <tr><td>Aldehyde</td><td>-al</td><td>propanal</td></tr>
+          <tr><td>Ketone</td><td>-one</td><td>propan-2-one</td></tr>
+          <tr><td>Alcohol</td><td>-ol</td><td>propan-1-ol</td></tr>
+          <tr><td>Amine</td><td>-amine</td><td>propan-1-amine</td></tr>
+          <tr><td>Alkene</td><td>-ene</td><td>propene</td></tr>
+          <tr><td>Alkyne</td><td>-yne</td><td>propyne</td></tr>
+          <tr><td>Alkane</td><td>-ane</td><td>propane</td></tr></table></div>
+        </div>
+        <div class="step-card"><div class="step-num">3</div>
+          <div class="step-title">Number the Chain (Lowest Locants)</div>
+          <div class="step-body">Number the parent chain from the end that gives the principal functional group the <strong>lowest possible locant</strong>. For alkenes/alkynes, number from the end nearest the multiple bond. For substituents only, use lowest set of locants.
+          </div>
+          <div class="step-example">CH₃-CH(OH)-CH₂-CH₃ → number from the OH end → <strong>butan-2-ol</strong>, not butan-3-ol.</div>
+        </div>
+        <div class="step-card"><div class="step-num">4</div>
+          <div class="step-title">Name Substituents as Prefixes</div>
+          <div class="step-body">Substituents (branches) are added as prefixes with locant numbers. Common substituent names:
+          <table class="name-table"><tr><th>Group</th><th>Prefix</th><th>Group</th><th>Prefix</th></tr>
+          <tr><td>–CH₃</td><td>methyl-</td><td>–F</td><td>fluoro-</td></tr>
+          <tr><td>–C₂H₅</td><td>ethyl-</td><td>–Cl</td><td>chloro-</td></tr>
+          <tr><td>–C₃H₇</td><td>propyl-</td><td>–Br</td><td>bromo-</td></tr>
+          <tr><td>–OH (non-principal)</td><td>hydroxy-</td><td>–I</td><td>iodo-</td></tr>
+          <tr><td>–NH₂ (non-principal)</td><td>amino-</td><td>–NO₂</td><td>nitro-</td></tr>
+          <tr><td>–C₆H₅</td><td>phenyl-</td><td>–OCH₃</td><td>methoxy-</td></tr></table></div>
+        </div>
+        <div class="step-card"><div class="step-num">5</div>
+          <div class="step-title">Alphabetical Order & Multiplying Prefixes</div>
+          <div class="step-body">List substituents in <strong>alphabetical order</strong> (ignoring di-, tri-, etc.). Use multiplying prefixes for identical substituents: <strong>di-</strong> (2), <strong>tri-</strong> (3), <strong>tetra-</strong> (4). These do NOT count for alphabetical ordering.
+          </div>
+          <div class="step-example">2-bromo-4-chloro-3-methylpentane → bromo before chloro (alphabetical), methyl last</div>
+        </div>
+        <div class="step-card"><div class="step-num">✦</div>
+          <div class="step-title">Worked Example — Full Name</div>
+          <div class="step-body">Name this compound: A 5-carbon chain with a methyl branch at C2, a chloro substituent at C4, and an OH at C1.</div>
+          <div class="step-example">
+            Step 1: 5 carbons → <strong>pent</strong>-<br>
+            Step 2: –OH group → suffix <strong>-ol</strong> → pentan-?-ol<br>
+            Step 3: OH at C1 → pentan-<strong>1</strong>-ol (number from OH end)<br>
+            Step 4: methyl at C2, chloro at C4<br>
+            Step 5: alphabetical → <strong>4-chloro-2-methylpentan-1-ol</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Reaction Types -->
+    <div class="ltab-panel" id="tab-reactions">
+      <div class="rxn-cards" id="rxn-learn-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAMING GAME ══ -->
+<div id="name-game" style="display:none" class="game-screen">
+  <nav class="game-nav">
+    <button class="nav-back" onclick="backToLanding()">← Back</button>
+    <span class="nav-title" style="color:#f0a054">Naming Game</span>
+    <span class="nav-score" id="name-score-nav" style="color:#f0a054">0 / 0</span>
+  </nav>
+  <div id="name-selector">
+    <div class="selector-wrap">
+      <h2 class="sel-heading">Choose your topics</h2>
+      <p class="sel-sub">Select naming topics, choose a mode, and start.</p>
+      <div style="margin-bottom:1.25rem;">
+        <div class="group-label" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.75rem;">Mode</div>
+        <div class="mode-row">
+          <button class="mode-btn active-name" id="nm-mc" onclick="setMode('name','mc')">Multiple choice</button>
+          <button class="mode-btn" id="nm-fc" onclick="setMode('name','fc')">Flashcards</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="name-topic-grid"></div>
+      <div class="sel-controls">
+        <button class="ctrl-btn start-name" id="name-start-btn" onclick="startQuiz('name')" disabled>Start</button>
+        <button class="ctrl-btn" onclick="selAll('name')">Select all</button>
+        <button class="ctrl-btn" onclick="selNone('name')">Clear</button>
+        <span class="sel-count-text" id="name-sel-count">0 topics selected</span>
+      </div>
+    </div>
+  </div>
+  <div id="name-quiz" style="display:none">
+    <div class="quiz-wrap">
+      <div class="prog-bar-bg"><div class="prog-bar-fill pb-name" id="name-pb"></div></div>
+      <div class="q-meta-tag qm-name" id="name-qmeta"></div>
+      <div class="q-text" id="name-qtext"></div>
+      <div id="name-choices-area"></div>
+      <div class="feedback-box" id="name-feedback"></div>
+      <button class="next-btn nb-name" id="name-next" onclick="nextQ('name')">Next →</button>
+    </div>
+  </div>
+  <div id="name-results" style="display:none">
+    <div class="results-wrap">
+      <div class="result-pct" id="name-rpct"></div>
+      <h2 id="name-rtitle"></h2>
+      <p id="name-rmsg"></p>
+      <div class="result-stats">
+        <div class="rs"><div class="rs-n" style="color:var(--green)" id="name-rc"></div><div class="rs-l">Correct</div></div>
+        <div class="rs"><div class="rs-n" style="color:var(--red)" id="name-rw"></div><div class="rs-l">Incorrect</div></div>
+        <div class="rs"><div class="rs-n" id="name-rp"></div><div class="rs-l">Score</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="launch-btn btn-name" onclick="startQuiz('name')">Try again</button>
+        <button class="ctrl-btn" onclick="showSel('name')">Change topics</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REACTIONS GAME ══ -->
+<div id="rxn-game" style="display:none" class="game-screen">
+  <nav class="game-nav">
+    <button class="nav-back" onclick="backToLanding()">← Back</button>
+    <span class="nav-title" style="color:var(--blue)">Reactions Game</span>
+    <span class="nav-score" id="rxn-score-nav" style="color:var(--blue)">0 / 0</span>
+  </nav>
+  <div id="rxn-selector">
+    <div class="selector-wrap">
+      <h2 class="sel-heading">Choose reaction topics</h2>
+      <p class="sel-sub">Select topics, pick a mode, and start.</p>
+      <div style="margin-bottom:1.25rem;">
+        <div class="group-label" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:.75rem;">Mode</div>
+        <div class="mode-row">
+          <button class="mode-btn active-rxn" id="rm-mc" onclick="setMode('rxn','mc')">Multiple choice</button>
+          <button class="mode-btn" id="rm-fc" onclick="setMode('rxn','fc')">Flashcards</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="rxn-topic-grid"></div>
+      <div class="sel-controls">
+        <button class="ctrl-btn start-rxn" id="rxn-start-btn" onclick="startQuiz('rxn')" disabled>Start</button>
+        <button class="ctrl-btn" onclick="selAll('rxn')">Select all</button>
+        <button class="ctrl-btn" onclick="selNone('rxn')">Clear</button>
+        <span class="sel-count-text" id="rxn-sel-count">0 topics selected</span>
+      </div>
+    </div>
+  </div>
+  <div id="rxn-quiz" style="display:none">
+    <div class="quiz-wrap">
+      <div class="prog-bar-bg"><div class="prog-bar-fill pb-rxn" id="rxn-pb"></div></div>
+      <div class="q-meta-tag qm-rxn" id="rxn-qmeta"></div>
+      <div class="q-text" id="rxn-qtext"></div>
+      <div id="rxn-choices-area"></div>
+      <div class="feedback-box" id="rxn-feedback"></div>
+      <button class="next-btn nb-rxn" id="rxn-next" onclick="nextQ('rxn')">Next →</button>
+    </div>
+  </div>
+  <div id="rxn-results" style="display:none">
+    <div class="results-wrap">
+      <div class="result-pct" id="rxn-rpct"></div>
+      <h2 id="rxn-rtitle"></h2>
+      <p id="rxn-rmsg"></p>
+      <div class="result-stats">
+        <div class="rs"><div class="rs-n" style="color:var(--green)" id="rxn-rc"></div><div class="rs-l">Correct</div></div>
+        <div class="rs"><div class="rs-n" style="color:var(--red)" id="rxn-rw"></div><div class="rs-l">Incorrect</div></div>
+        <div class="rs"><div class="rs-n" id="rxn-rp"></div><div class="rs-l">Score</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="launch-btn btn-rxn" onclick="startQuiz('rxn')">Try again</button>
+        <button class="ctrl-btn" onclick="showSel('rxn')">Change topics</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════ SVG DRAWING ══════════ */
+function bond(x1,y1,x2,y2,color,w){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color||'#a89cf9'}" stroke-width="${w||2}" stroke-linecap="round"/>`;}
+function dblBond(x1,y1,x2,y2,color){
+  const dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy);
+  const px=-dy/l*3.5,py=dx/l*3.5;
+  return bond(x1,y1,x2,y2,color)+bond(x1+px,y1+py,x2+px,y2+py,color,1.8);
+}
+function trioBond(x1,y1,x2,y2,color){
+  const dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy);
+  const px=-dy/l*3.5,py=dx/l*3.5;
+  return bond(x1,y1,x2,y2,color)+bond(x1+px,y1+py,x2+px,y2+py,color,1.8)+bond(x1-px,y1-py,x2-px,y2-py,color,1.8);
+}
+function lbl(x,y,txt,color,fs,anchor){return `<text x="${x}" y="${y}" fill="${color||'#5eead4'}" font-size="${fs||11}" font-family="'DM Sans',sans-serif" text-anchor="${anchor||'middle'}" dominant-baseline="middle">${txt}</text>`;}
+function svg(w,h,content){return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="overflow:visible">${content}</svg>`;}
+
+/* Chain coords: even indices = lower (y=h), odd = upper (y=0), step dx=35, dy=20 */
+function chainPts(n,ox,oy){const pts=[];for(let i=0;i<n;i++)pts.push([ox+i*35,i%2===0?oy:oy-20]);return pts;}
+
+/* Draw just the bonds of a chain (no endpoint H's) */
+function chainBonds(pts,c){let s='';for(let i=0;i<pts.length-1;i++)s+=bond(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],c);return s;}
+
+/* ══ FUNCTIONAL GROUP DATA ══ */
+const FG_DATA = [
+  {
+    id:'alkane', label:'Hydrocarbons', name:'Alkane',
+    suffix:'–ane', formula:'CₙH₂ₙ₊₂',
+    desc:'Saturated hydrocarbons — all single C–C and C–H bonds. No functional group; used as parent chain.',
+    example:'butane', exName:'Butane (C₄H₁₀)',
+    svgFn: ()=>{
+      const pts=chainPts(5,10,30);
+      return svg(190,50,chainBonds(pts,'#a89cf9'));
+    }
+  },
+  {
+    id:'alkene', label:'Hydrocarbons', name:'Alkene',
+    suffix:'–ene', formula:'CₙH₂ₙ',
+    desc:'Contains at least one C=C double bond. Unsaturated; undergoes addition reactions. Suffix -ene, locant of double bond.',
+    example:'but-1-ene', exName:'But-1-ene',
+    svgFn: ()=>{
+      const pts=chainPts(4,10,30);
+      const c='#a89cf9';
+      return svg(135,50,dblBond(pts[0][0],pts[0][1],pts[1][0],pts[1][1],c)+
+        bond(pts[1][0],pts[1][1],pts[2][0],pts[2][1],c)+
+        bond(pts[2][0],pts[2][1],pts[3][0],pts[3][1],c));
+    }
+  },
+  {
+    id:'alkyne', label:'Hydrocarbons', name:'Alkyne',
+    suffix:'–yne', formula:'CₙH₂ₙ₋₂',
+    desc:'Contains at least one C≡C triple bond. More unsaturated than alkenes; linear geometry around triple bond.',
+    example:'but-1-yne', exName:'But-1-yne',
+    svgFn: ()=>{
+      const pts=chainPts(4,10,30);
+      const c='#a89cf9';
+      return svg(135,50,trioBond(pts[0][0],pts[0][1],pts[1][0],pts[1][1],c)+
+        bond(pts[1][0],pts[1][1],pts[2][0],pts[2][1],c)+
+        bond(pts[2][0],pts[2][1],pts[3][0],pts[3][1],c));
+    }
+  },
+  {
+    id:'alcohol', label:'Oxygen Groups', name:'Alcohol',
+    suffix:'–ol', formula:'R–OH',
+    desc:'Hydroxyl group (–OH) bonded to sp³ carbon. Polar; hydrogen bonding raises bp. Numbered to give OH lowest locant.',
+    example:'propan-1-ol', exName:'Propan-1-ol',
+    svgFn: ()=>{
+      const pts=chainPts(3,30,30);
+      const c='#a89cf9',oc='#2de07e';
+      return svg(160,65,chainBonds(pts,c)+
+        bond(pts[0][0],pts[0][1],pts[0][0]-18,pts[0][1]+20,oc)+
+        lbl(pts[0][0]-22,pts[0][1]+34,'OH',oc,11,'middle'));
+    }
+  },
+  {
+    id:'aldehyde', label:'Oxygen Groups', name:'Aldehyde',
+    suffix:'–al', formula:'R–CHO',
+    desc:'Carbonyl (C=O) at the end of the chain. Carbon 1 always has the aldehyde; locant not usually needed.',
+    example:'propanal', exName:'Propanal',
+    svgFn: ()=>{
+      const pts=chainPts(3,10,30);
+      const c='#a89cf9',oc='#2de07e';
+      // last carbon has C=O going up
+      const lx=pts[2][0],ly=pts[2][1];
+      return svg(125,65,chainBonds(pts,c)+
+        dblBond(lx,ly,lx+18,ly-20,oc)+
+        lbl(lx+22,ly-24,'O',oc,11,'start'));
+    }
+  },
+  {
+    id:'ketone', label:'Oxygen Groups', name:'Ketone',
+    suffix:'–one', formula:'R–CO–R\'',
+    desc:'Carbonyl (C=O) in the middle of the chain (not at end). Numbered to give carbonyl lowest locant.',
+    example:'pentan-2-one', exName:'Pentan-2-one',
+    svgFn: ()=>{
+      const pts=chainPts(4,10,30);
+      const c='#a89cf9',oc='#2de07e';
+      // double bond from C2 (pts[1]) going up
+      return svg(145,65,chainBonds(pts,c)+
+        dblBond(pts[1][0],pts[1][1],pts[1][0],pts[1][1]-22,oc)+
+        lbl(pts[1][0],pts[1][1]-30,'O',oc,11,'middle'));
+    }
+  },
+  {
+    id:'carboxyl', label:'Oxygen Groups', name:'Carboxylic Acid',
+    suffix:'–oic acid', formula:'R–COOH',
+    desc:'Carboxyl group (–COOH) at chain end. Most acidic common functional group. Always C1; forms hydrogen bonds.',
+    example:'propanoic acid', exName:'Propanoic acid',
+    svgFn: ()=>{
+      const pts=chainPts(3,10,30);
+      const c='#a89cf9',oc='#2de07e';
+      const lx=pts[2][0],ly=pts[2][1];
+      return svg(145,65,chainBonds(pts,c)+
+        dblBond(lx,ly,lx+15,ly-18,oc)+
+        bond(lx,ly,lx+15,ly+16,oc)+
+        lbl(lx+30,ly-20,'O',oc,11,'start')+
+        lbl(lx+18,ly+24,'OH',oc,10,'start'));
+    }
+  },
+  {
+    id:'ester', label:'Oxygen Groups', name:'Ester',
+    suffix:'–oate', formula:'R–COO–R\'',
+    desc:'Formed from carboxylic acid + alcohol. Named as alkyl alkanoate. Pleasant fruity smells; used in flavors/fragrances.',
+    example:'methyl ethanoate', exName:'Methyl ethanoate',
+    svgFn: ()=>{
+      // CH3-C(=O)-O-CH3  simplified as chain with O bridge
+      const c='#a89cf9',oc='#2de07e';
+      return svg(175,55,
+        bond(10,30,45,10,c)+
+        dblBond(45,10,45,10+22,oc)+
+        lbl(45,10+30,'O',oc,10,'middle')+
+        bond(45,10,80,30,oc)+
+        bond(80,30,115,10,c)+
+        lbl(72,23,'O',oc,10,'middle'));
+    }
+  },
+  {
+    id:'amine', label:'Nitrogen Groups', name:'Amine',
+    suffix:'–amine', formula:'R–NH₂',
+    desc:'Amino group (–NH₂). Basic; lone pair on N accepts protons. Primary (1°), secondary (2°), tertiary (3°) based on R groups.',
+    example:'propan-1-amine', exName:'Propan-1-amine',
+    svgFn: ()=>{
+      const pts=chainPts(3,30,30);
+      const c='#a89cf9',nc='#60a5fa';
+      return svg(155,65,chainBonds(pts,c)+
+        bond(pts[0][0],pts[0][1],pts[0][0]-18,pts[0][1]+20,nc)+
+        lbl(pts[0][0]-22,pts[0][1]+34,'NH₂',nc,11,'middle'));
+    }
+  },
+  {
+    id:'amide', label:'Nitrogen Groups', name:'Amide',
+    suffix:'–amide', formula:'R–CONH₂',
+    desc:'Carbonyl bonded to nitrogen. Found in peptide bonds (proteins). High bp due to H-bonding; stable to hydrolysis.',
+    example:'ethanamide', exName:'Ethanamide',
+    svgFn: ()=>{
+      const pts=chainPts(2,10,30);
+      const c='#a89cf9',oc='#2de07e',nc='#60a5fa';
+      const lx=pts[1][0],ly=pts[1][1];
+      return svg(135,65,chainBonds(pts,c)+
+        dblBond(lx,ly,lx+15,ly-18,oc)+
+        bond(lx,ly,lx+18,ly+18,nc)+
+        lbl(lx+30,ly-22,'O',oc,11,'start')+
+        lbl(lx+28,ly+24,'NH₂',nc,10,'start'));
+    }
+  },
+  {
+    id:'ether', label:'Oxygen Groups', name:'Ether',
+    suffix:'ether / –oxy–', formula:'R–O–R\'',
+    desc:'Oxygen between two carbon groups. Relatively unreactive; common solvent (diethyl ether). Named as alkoxyalkane.',
+    example:'methoxyethane', exName:'Methoxyethane',
+    svgFn: ()=>{
+      const c='#a89cf9',oc='#2de07e';
+      return svg(170,50,
+        bond(10,30,45,10,c)+
+        bond(45,10,80,30,oc)+
+        bond(80,30,115,10,c)+
+        bond(115,10,150,30,c)+
+        lbl(72,22,'O',oc,11,'middle'));
+    }
+  },
+  {
+    id:'halide', label:'Halogens', name:'Alkyl Halide',
+    suffix:'halo– prefix', formula:'R–X (X = F,Cl,Br,I)',
+    desc:'Halogen atom (–F, –Cl, –Br, –I) on carbon. Named with prefix fluoro-, chloro-, bromo-, iodo-. Key in SN and E reactions.',
+    example:'2-bromobutane', exName:'2-Bromobutane',
+    svgFn: ()=>{
+      const pts=chainPts(4,10,30);
+      const c='#a89cf9',xc='#f05454';
+      return svg(145,65,chainBonds(pts,c)+
+        bond(pts[1][0],pts[1][1],pts[1][0]+5,pts[1][1]-22,xc)+
+        lbl(pts[1][0]+6,pts[1][1]-30,'Br',xc,11,'start'));
+    }
+  }
+];
+
+/* ══ REACTION LEARN DATA ══ */
+const RXN_LEARN = [
+  {type:'add',badge:'rtb-add',label:'Addition',name:'Hydrohalogenation (HX Addition)',
+   body:'An alkene reacts with HX (HCl, HBr, HI) to give an alkyl halide. The reaction follows <strong>Markovnikov\'s Rule</strong>: H adds to the carbon already bearing more hydrogens; X adds to the more substituted carbon.',
+   eq:'CH₂=CH–CH₃  +  HBr  →  CH₃–CHBr–CH₃\n(propene → 2-bromopropane)',
+   tip:'Markovnikov: "the rich get richer" — H goes to the carbon that already has more H\'s.'},
+  {type:'add',badge:'rtb-add',label:'Addition',name:'Halogenation (X₂ Addition)',
+   body:'Alkenes react with Cl₂ or Br₂ (in CCl₄) to give a <strong>vicinal dihalide</strong>. Anti addition — the two halogens add to opposite faces. This is a useful test for unsaturation (Br₂/CCl₄ decolorizes).',
+   eq:'CH₂=CH₂  +  Br₂  →  BrCH₂–CH₂Br\n(ethene → 1,2-dibromoethane)',
+   tip:'Bromine water decolorizes in the presence of C=C — a classic unsaturation test.'},
+  {type:'add',badge:'rtb-add',label:'Addition',name:'Hydration (H₂O Addition)',
+   body:'Alkenes react with water (acid catalyst, H₂SO₄) to give <strong>alcohols</strong>. Also follows Markovnikov\'s rule — OH adds to the more substituted carbon.',
+   eq:'CH₂=CH–CH₃  +  H₂O  →  CH₃–CH(OH)–CH₃\n(propene → propan-2-ol)',
+   tip:'The reverse reaction (dehydration of alcohol) is an E reaction — heat and concentrated H₂SO₄.'},
+  {type:'add',badge:'rtb-add',label:'Addition',name:'Hydrogenation (H₂ Addition)',
+   body:'Alkenes react with H₂ over a metal catalyst (Pt, Pd, Ni) to give the corresponding <strong>alkane</strong>. syn addition — both H\'s add to the same face.',
+   eq:'CH₂=CH₂  +  H₂  →(Pt) CH₃–CH₃\n(ethene → ethane)',
+   tip:'Catalytic hydrogenation is used industrially to "harden" vegetable oils (margarine).'},
+  {type:'sub',badge:'rtb-sub',label:'Substitution',name:'SN2 — Bimolecular Nucleophilic Substitution',
+   body:'One-step, concerted mechanism. Nucleophile attacks the back side of the C–X bond simultaneously as X⁻ leaves. <strong>Inverts stereochemistry</strong> (Walden inversion). Favored at <strong>primary</strong> carbons, polar aprotic solvents (DMSO, acetone). Rate = k[Nu][R–X].',
+   eq:'Nu:⁻  +  R–X  →  R–Nu  +  X⁻\n(one step, backside attack)',
+   tip:'SN2: Primary > Secondary >> Tertiary. Steric hindrance kills SN2.'},
+  {type:'sub',badge:'rtb-sub',label:'Substitution',name:'SN1 — Unimolecular Nucleophilic Substitution',
+   body:'Two-step mechanism: (1) C–X ionizes to give a <strong>carbocation</strong>; (2) nucleophile attacks. Favored at <strong>tertiary</strong> carbons; polar protic solvents (water, alcohols). Racemization occurs (carbocation is sp² planar). Rate = k[R–X].',
+   eq:'Step 1: R–X  →  R⁺  +  X⁻ (slow, rate-determining)\nStep 2: R⁺  +  Nu⁻  →  R–Nu (fast)',
+   tip:'SN1: Tertiary > Secondary >> Primary. Rearrangements (hydride/methyl shifts) can occur.'},
+  {type:'elim',badge:'rtb-elim',label:'Elimination',name:'E2 — Bimolecular Elimination',
+   body:'One-step: base removes a β-H simultaneously as C–X bond breaks, forming a C=C. <strong>Anti-periplanar</strong> geometry required (H and X must be 180° apart). Favored by strong bulky bases, high temperature, primary/secondary substrates.',
+   eq:'Base + H–Cβ–Cα–X  →  Cβ=Cα  +  HBase  +  X⁻\n(anti geometry, one step)',
+   tip:'Zaitsev\'s rule: major product is the more substituted (more stable) alkene — unless a bulky base forces Hofmann product.'},
+  {type:'elim',badge:'rtb-elim',label:'Elimination',name:'E1 — Unimolecular Elimination',
+   body:'Two-step: (1) loss of leaving group forms carbocation; (2) base removes β-H. Follows <strong>Zaitsev\'s rule</strong>. Often competes with SN1. Favored by tertiary substrates, polar protic solvents, weak bases.',
+   eq:'Step 1: R–X  →  R⁺  +  X⁻\nStep 2: base removes β-H  →  alkene',
+   tip:'E1 and SN1 use the same carbocation intermediate — solvent and nucleophile strength determine which product predominates.'},
+  {type:'ox',badge:'rtb-ox',label:'Oxidation/Reduction',name:'Oxidation of Alcohols',
+   body:'Primary alcohols are oxidized first to <strong>aldehydes</strong>, then to <strong>carboxylic acids</strong>. Secondary alcohols give <strong>ketones</strong>. Tertiary alcohols resist oxidation (no H on the OH-bearing carbon). Common oxidants: PCC (1° → aldehyde only), KMnO₄, CrO₃.',
+   eq:'1° R–CH₂OH  →(PCC) R–CHO  →(KMnO₄) R–COOH\n2° R–CH(OH)–R\'  →  R–CO–R\' (ketone)',
+   tip:'PCC stops at aldehyde; KMnO₄ goes all the way to carboxylic acid for primary alcohols.'},
+  {type:'ox',badge:'rtb-ox',label:'Oxidation/Reduction',name:'Reduction of Carbonyls',
+   body:'Aldehydes and ketones are reduced to alcohols using <strong>NaBH₄</strong> or <strong>LiAlH₄</strong> (LAH). Carboxylic acids and esters are reduced to primary alcohols by LAH only. NaBH₄ is milder and selective.',
+   eq:'R–CHO  +  NaBH₄  →  R–CH₂OH\nR–COOH  +  LiAlH₄  →  R–CH₂OH',
+   tip:'LiAlH₄ reduces everything (acid, ester, amide, nitrile). NaBH₄ only reduces ketones/aldehydes.'},
+  {type:'cond',badge:'rtb-cond',label:'Condensation',name:'Esterification (Fischer)',
+   body:'Carboxylic acid + alcohol ⇌ ester + water. Acid-catalyzed (H₂SO₄), equilibrium reaction. Drive right by removing water or using excess of one reactant. Reverse reaction is <strong>saponification</strong> (base-catalyzed hydrolysis).',
+   eq:'R–COOH  +  HO–R\'  ⇌(H⁺) R–COO–R\'  +  H₂O',
+   tip:'Le Chatelier: add excess alcohol or remove water to shift right toward ester product.'},
+  {type:'cond',badge:'rtb-cond',label:'Condensation',name:'Amide Bond Formation',
+   body:'Carboxylic acid + amine → amide + water (condensation). The peptide bond in proteins is an amide linkage. Requires activation (e.g., acid chloride + amine) for mild conditions.',
+   eq:'R–COOH  +  H₂N–R\'  →  R–CO–NH–R\'  +  H₂O\n(or using acid chloride: R–COCl + H₂NR\' → R–CONHR\' + HCl)',
+   tip:'Amide bonds are very stable — that\'s why protein backbones are so robust.'}
+];
+
+/* ══ QUIZ DATA ══ */
+const NAME_TOPICS = [
+  {id:'N-BASICS', name:'Alkane naming & chain counting', q:[
+    {q:'What is the IUPAC name for a straight-chain 3-carbon alkane?',a:'Propane — "prop" = 3 carbons, "-ane" = alkane.',choices:['Ethane','Propane','Butane','Methane'],correct:1},
+    {q:'How many carbons are in hexane?',a:'6 — "hex" = 6.',choices:['4','5','6','7'],correct:2},
+    {q:'What prefix indicates 8 carbons in a chain?',a:'Oct- (octane, C₈H₁₈).',choices:['Hept-','Oct-','Non-','Dec-'],correct:1},
+    {q:'What is the molecular formula for pentane?',a:'C₅H₁₂ — CₙH₂ₙ₊₂ = C₅H₁₂.',choices:['C₄H₁₀','C₅H₁₂','C₅H₁₀','C₆H₁₄'],correct:1},
+    {q:'The parent chain is chosen as:',a:'The longest continuous carbon chain in the molecule.',choices:['The chain with the most substituents','The shortest chain','The longest continuous carbon chain','The chain containing the most methyl groups'],correct:2},
+    {q:'What is the name of the simplest alkane (1 carbon)?',a:'Methane (CH₄).',choices:['Ethane','Propane','Methane','Butane'],correct:2},
+    {q:'Decane has how many carbons?',a:'10 — "dec" = 10.',choices:['8','9','10','11'],correct:2}
+  ]},
+  {id:'N-SUFFIX', name:'Functional group suffixes', q:[
+    {q:'What suffix indicates an alcohol group (–OH)?',a:'"-ol" — e.g., propan-1-ol.',choices:['-al','-one','-ol','-oate'],correct:2},
+    {q:'What suffix indicates an aldehyde (–CHO)?',a:'"-al" — e.g., ethanal (acetaldehyde).',choices:['-ol','-al','-one','-oic acid'],correct:1},
+    {q:'What suffix indicates a ketone (C=O in middle of chain)?',a:'"-one" — e.g., propan-2-one (acetone).',choices:['-al','-one','-ol','-ene'],correct:1},
+    {q:'What suffix indicates a carboxylic acid (–COOH)?',a:'"-oic acid" — e.g., ethanoic acid (acetic acid).',choices:['-oate','-amide','-oic acid','-al'],correct:2},
+    {q:'What suffix indicates an alkene (C=C)?',a:'"-ene" — e.g., propene.',choices:['-ane','-yne','-ene','-ol'],correct:2},
+    {q:'What suffix indicates an alkyne (C≡C)?',a:'"-yne" — e.g., propyne.',choices:['-ene','-yne','-ane','-al'],correct:1},
+    {q:'What suffix/system is used for an ester?',a:'"-oate" — named as "alkyl alkanoate" (e.g., methyl ethanoate).',choices:['-ol','-oic acid','-oate','-amide'],correct:2},
+    {q:'The suffix "-amine" indicates:',a:'An amine group (–NH₂) is the principal functional group.',choices:['An amide','An amine (–NH₂)','An alkane','An alcohol'],correct:1}
+  ]},
+  {id:'N-NUMBER', name:'Numbering chains & locants', q:[
+    {q:'CH₃–CH(OH)–CH₂–CH₃: what is the correct IUPAC name?',a:'Butan-2-ol — OH is on C2 (numbered from the OH end).',choices:['Butan-3-ol','Butan-2-ol','2-butanol is correct, same thing','1-methylpropan-1-ol'],correct:1},
+    {q:'What locant rule applies when numbering the parent chain?',a:'Give the principal functional group the lowest possible locant.',choices:['Number from left to right always','Give the highest locant to OH','Give the principal functional group the lowest locant','Number from the end with the most substituents'],correct:2},
+    {q:'CH₃–CH=CH–CH₂–CH₃: where is the double bond?',a:'Between C2 and C3 — name is pent-2-ene.',choices:['C1–C2 (pent-1-ene)','C2–C3 (pent-2-ene)','C3–C4 (pent-3-ene)','C4–C5 (pent-4-ene)'],correct:1},
+    {q:'For 2-methylpentane, what is the longest chain?',a:'5 carbons (pentane) — the methyl is a branch at C2.',choices:['4 carbons (butane)','5 carbons (pentane)','6 carbons (hexane)','3 carbons (propane)'],correct:1},
+    {q:'Locant 1 for an aldehyde is:',a:'Always C1 (the carbonyl carbon at the chain end) — no locant needed in name.',choices:['Variable','Always C1 — no locant written in name','Whichever end is chosen','C2 always'],correct:1}
+  ]},
+  {id:'N-SUBST', name:'Substituents & branched names', q:[
+    {q:'What prefix is used for a –CH₃ substituent?',a:'methyl-',choices:['ethyl-','methyl-','propyl-','butyl-'],correct:1},
+    {q:'What prefix is used for a –Br substituent?',a:'bromo-',choices:['bromide-','brom-','bromo-','dibromo-'],correct:2},
+    {q:'In 2,3-dimethylbutane, how many carbons total?',a:'6 — 4 (butane) + 2 (two methyls).',choices:['4','5','6','8'],correct:2},
+    {q:'Substituents are listed in the IUPAC name in:',a:'Alphabetical order (ignoring multiplying prefixes di-, tri-, etc.).',choices:['Order of chain position (1, 2, 3…)','Alphabetical order (ignoring di-, tri-)','Largest-to-smallest order','Reverse alphabetical order'],correct:1},
+    {q:'Which is the correct name for CH₃CH(CH₃)CH₂CH₃?',a:'2-methylbutane — 4-carbon chain with a methyl at C2.',choices:['3-methylbutane','2-methylbutane','1-methylbutane','Isopentane (not IUPAC)'],correct:1},
+    {q:'What does "di-" mean in "2,3-dimethyl"?',a:'Two identical substituents (two methyl groups).',choices:['Double bond','Two carbons in the substituent','Two identical substituents','Secondary carbon'],correct:2},
+    {q:'The substituent –C₂H₅ is named:',a:'ethyl-',choices:['methyl-','propyl-','ethyl-','vinyl-'],correct:2},
+    {q:'For 4-chloro-2-methylpentane, the longest chain has:',a:'5 carbons (pentane).',choices:['3 carbons','4 carbons','5 carbons','6 carbons'],correct:2}
+  ]},
+  {id:'N-RINGS', name:'Cyclic compounds & benzene', q:[
+    {q:'What prefix indicates a ring structure?',a:'"cyclo-" — e.g., cyclohexane.',choices:['ring-','cyclo-','circ-','loop-'],correct:1},
+    {q:'Benzene\'s IUPAC parent name when it is the principal group is:',a:'benzene (as a substituent it is "phenyl-")',choices:['cyclohexene','benzene / phenyl-','arene','cyclohexadiene'],correct:1},
+    {q:'Cyclohexane has how many carbons?',a:'6 — cyclo + hexane = 6-carbon ring.',choices:['4','5','6','7'],correct:2},
+    {q:'A benzene ring with one substituent is called a:',a:'Monosubstituted benzene (or phenyl compound).',choices:['ortho compound','meta compound','monosubstituted benzene','para compound'],correct:2},
+    {q:'In a disubstituted benzene, "ortho" (o-) means the two groups are:',a:'Adjacent (1,2-positions).',choices:['On opposite sides (1,4)','Separated by one carbon (1,3)','Adjacent (1,2)','On the same carbon'],correct:2},
+    {q:'"Para" (p-) in a disubstituted benzene means:',a:'1,4-positions — directly across from each other.',choices:['1,2-positions','1,3-positions','1,4-positions','1,5-positions'],correct:2}
+  ]},
+  {id:'N-STEREO', name:'Stereochemistry basics', q:[
+    {q:'A chiral center (stereocenter) has how many different substituents?',a:'4 different substituents — non-superimposable mirror images exist.',choices:['2','3','4','5'],correct:2},
+    {q:'Enantiomers are:',a:'Non-superimposable mirror images of each other.',choices:['Constitutional isomers','Same compound','Non-superimposable mirror images','Diastereomers'],correct:2},
+    {q:'R/S designation is determined by:',a:'Cahn-Ingold-Prelog (CIP) priority rules based on atomic number.',choices:['Alphabetical order of substituents','CIP priority rules (atomic number)','Lowest to highest MW','Direction of optical rotation'],correct:1},
+    {q:'A racemic mixture contains:',a:'Equal amounts of both enantiomers — optically inactive overall.',choices:['Only the R enantiomer','Only the S enantiomer','Equal amounts of both enantiomers','Diastereomers in equal amounts'],correct:2},
+    {q:'Cis isomers in alkenes have the two priority groups:',a:'On the same side of the double bond.',choices:['On opposite sides','On the same side','Randomly distributed','In axial positions'],correct:1}
+  ]}
+];
+
+const RXN_TOPICS = [
+  {id:'R-ADD', name:'Addition reactions & Markovnikov', q:[
+    {q:'What product forms when HBr adds to propene (Markovnikov)?',a:'2-Bromopropane — Br goes to the more substituted (C2) carbon per Markovnikov\'s rule.',choices:['1-Bromopropane','2-Bromopropane','1,2-Dibromopropane','Propan-1-ol'],correct:1},
+    {q:'Markovnikov\'s Rule states that in HX addition to an alkene:',a:'H adds to the carbon with more H\'s; X adds to the more substituted carbon.',choices:['X adds to the less substituted carbon','H adds to the more substituted carbon','H adds to the carbon with more H\'s','Both add equally to both carbons'],correct:2},
+    {q:'What reagent is used to add Br₂ across a double bond (halogenation)?',a:'Br₂ in CCl₄ (non-polar solvent) — gives anti vicinal dibromide.',choices:['HBr','Br₂/CCl₄','KBr/H₂O','NaBr/acetone'],correct:1},
+    {q:'Hydration of an alkene (H₂O, H⁺ catalyst) gives:',a:'An alcohol — H adds to less substituted carbon, OH to more substituted (Markovnikov).',choices:['A halide','An aldehyde','An alcohol','An ether'],correct:2},
+    {q:'Anti-Markovnikov addition can be achieved by:',a:'Hydroboration-oxidation (BH₃/THF then H₂O₂/NaOH) — H and OH add anti-Markovnikov.',choices:['Using HBr directly','Using Br₂/CCl₄','Hydroboration-oxidation (BH₃/THF then H₂O₂)','Hydrogenation with Pt'],correct:2},
+    {q:'Br₂/CCl₄ decolorizes in the presence of an alkene. This is:',a:'A test for unsaturation — the orange-brown Br₂ is consumed by addition.',choices:['An oxidation test','A test for unsaturation (Br₂ consumed)','An acid-base test','A test for alkanes'],correct:1},
+    {q:'Catalytic hydrogenation (H₂, Pt) converts an alkene to:',a:'The corresponding alkane — both H\'s add to the same face (syn addition).',choices:['An alcohol','An alkyne','The corresponding alkane','A halide'],correct:2}
+  ]},
+  {id:'R-SN', name:'SN1 and SN2 reactions', q:[
+    {q:'SN2 reactions are favored at _______ carbon centers.',a:'Primary — least steric hindrance allows backside attack.',choices:['Tertiary','Secondary','Primary','Quaternary'],correct:2},
+    {q:'SN1 reactions are favored at _______ carbon centers.',a:'Tertiary — most stable carbocation intermediate.',choices:['Primary','Secondary','Tertiary','Sp2 carbon'],correct:2},
+    {q:'The rate law for an SN2 reaction is:',a:'Rate = k[substrate][nucleophile] — bimolecular, both in rate law.',choices:['Rate = k[substrate]','Rate = k[substrate][nucleophile]','Rate = k[nucleophile]','Rate = k[substrate]²'],correct:1},
+    {q:'SN2 reactions proceed with:',a:'Inversion of stereochemistry (Walden inversion) — backside attack flips configuration.',choices:['Retention of configuration','Inversion of stereochemistry','Racemization','No stereochemical change'],correct:1},
+    {q:'SN1 reactions in chiral substrates give:',a:'A racemic mixture — the planar carbocation is attacked from both faces.',choices:['Inversion only','Retention only','A racemic mixture','A single enantiomer'],correct:2},
+    {q:'Polar aprotic solvents (DMSO, acetone) favor:',a:'SN2 — they solvate cations but leave anions (nucleophiles) naked and reactive.',choices:['SN1','E1','SN2','E2'],correct:2},
+    {q:'Polar protic solvents (water, alcohols) favor:',a:'SN1 — they stabilize the carbocation intermediate by solvation.',choices:['SN2','SN1','E2 only','No reaction'],correct:1},
+    {q:'Which is the best leaving group in an SN reaction?',a:'I⁻ — iodide is the best leaving group (large, polarizable, weak base).',choices:['F⁻','Cl⁻','Br⁻','I⁻'],correct:3},
+    {q:'A nucleophile attacks the _______ face in SN2.',a:'The back face (anti to the leaving group) — causes Walden inversion.',choices:['Same face as leaving group','Back face (anti to leaving group)','Random face','Top face only'],correct:1}
+  ]},
+  {id:'R-ELIM', name:'E1 and E2 elimination', q:[
+    {q:'E2 elimination requires:',a:'Anti-periplanar geometry — H and leaving group must be 180° (anti) to each other.',choices:['Syn geometry of H and X','Anti-periplanar geometry (180°)','A weak nucleophile','A tertiary carbocation'],correct:1},
+    {q:'Zaitsev\'s rule predicts that the major product in elimination is:',a:'The more substituted (more stable) alkene.',choices:['The less substituted alkene','The more substituted alkene','A mixture of all possible alkenes','The alkane'],correct:1},
+    {q:'E2 reactions are favored by:',a:'Strong base, high temperature, and less sterically hindered substrates (1° or 2°).',choices:['Weak base, low temperature','Strong base, high temperature','Polar protic solvents only','Carbocation intermediates'],correct:1},
+    {q:'The rate law for E2 is:',a:'Rate = k[substrate][base] — bimolecular.',choices:['Rate = k[substrate]','Rate = k[substrate][base]','Rate = k[base]²','Rate = k alone'],correct:1},
+    {q:'E1 and SN1 reactions share which intermediate?',a:'A carbocation — both begin with ionization of the leaving group.',choices:['A carbanion','A radical','A carbocation','An enolate'],correct:2},
+    {q:'Dehydration of 2-butanol with H₂SO₄/heat gives predominantly:',a:'But-2-ene (Zaitsev product — more substituted).',choices:['But-1-ene','But-2-ene (Zaitsev product)','Butane','Butanal'],correct:1},
+    {q:'A bulky base (e.g., t-BuOK) favors the _______ product (anti-Zaitsev).',a:'Hofmann product — the less substituted, less hindered alkene.',choices:['More substituted alkene (Zaitsev)','Less substituted alkene (Hofmann)','Alcohol','Halide'],correct:1}
+  ]},
+  {id:'R-OX', name:'Oxidation & reduction', q:[
+    {q:'Oxidation of a primary alcohol with PCC gives:',a:'An aldehyde — PCC stops at the aldehyde stage (mild oxidant).',choices:['A ketone','A carboxylic acid','An aldehyde','An alkene'],correct:2},
+    {q:'Oxidation of a primary alcohol with excess KMnO₄ gives:',a:'A carboxylic acid — strong oxidant goes past aldehyde.',choices:['An aldehyde','A ketone','A carboxylic acid','An ether'],correct:2},
+    {q:'Oxidation of a secondary alcohol gives:',a:'A ketone.',choices:['An aldehyde','A carboxylic acid','A ketone','An ether'],correct:2},
+    {q:'Tertiary alcohols are resistant to oxidation because:',a:'There is no H on the carbon bearing the OH, so no C–H bond to break.',choices:['They are too large','No H on the carbon bearing OH','They are already oxidized','Tertiary carbons have higher bond strength'],correct:1},
+    {q:'NaBH₄ selectively reduces:',a:'Aldehydes and ketones (carbonyls) — it does NOT reduce carboxylic acids or esters.',choices:['Carboxylic acids','Esters only','Aldehydes and ketones','All carbonyl compounds'],correct:2},
+    {q:'LiAlH₄ (LAH) can reduce:',a:'All carbonyl-containing groups — aldehydes, ketones, carboxylic acids, esters, amides.',choices:['Only ketones','Only aldehydes and ketones','All carbonyl groups including acids and esters','Only alkenes'],correct:2},
+    {q:'Ozonolysis (O₃, then reductive workup) of an alkene gives:',a:'Two carbonyl compounds (aldehydes or ketones) — the double bond is cleaved.',choices:['A diol','An epoxide','Two carbonyl compounds by cleaving the C=C','A dihalide'],correct:2}
+  ]},
+  {id:'R-COND', name:'Condensation & functional group reactions', q:[
+    {q:'Fischer esterification is:',a:'Acid-catalyzed reaction of a carboxylic acid with an alcohol to form an ester + water.',choices:['Base-catalyzed ester hydrolysis','Acid-catalyzed formation of ester + water from acid + alcohol','Reduction of a ketone','Formation of an amide from acid chloride + amine'],correct:1},
+    {q:'Saponification (base hydrolysis of an ester) gives:',a:'A carboxylate salt + an alcohol.',choices:['An ester + water','Carboxylate salt + alcohol','An aldehyde + water','An amide + water'],correct:1},
+    {q:'The peptide (amide) bond forms between:',a:'The carboxyl group (–COOH) of one amino acid and the amino group (–NH₂) of another.',choices:['Two alcohol groups','Two amine groups','–COOH of one and –NH₂ of another amino acid','Two carboxyl groups'],correct:2},
+    {q:'To shift esterification equilibrium toward the ester product, you can:',a:'Remove water as it forms or use a large excess of one reactant.',choices:['Cool the reaction mixture','Add more acid catalyst','Remove water or use excess reactant','Add a reducing agent'],correct:2},
+    {q:'An acid chloride reacts with an amine to give:',a:'An amide + HCl — acid chlorides are reactive acyl groups.',choices:['An ester','An alcohol','An amide + HCl','An aldehyde'],correct:2},
+    {q:'Grignard reagents (RMgX) react with ketones to give:',a:'A tertiary alcohol after aqueous workup.',choices:['Primary alcohol','Secondary alcohol','Tertiary alcohol','Ether'],correct:2},
+    {q:'Dehydration of a primary alcohol with H₂SO₄ at high temperature gives:',a:'An alkene — E2 elimination of water (acid-catalyzed).',choices:['An ether','An aldehyde','An alkene (E elimination of H₂O)','A carboxylic acid'],correct:2}
+  ]},
+  {id:'R-AROM', name:'Aromatic reactions (EAS)', q:[
+    {q:'The general mechanism for reactions of benzene is:',a:'Electrophilic Aromatic Substitution (EAS) — H is replaced by an electrophile.',choices:['Nucleophilic aromatic substitution','Electrophilic aromatic substitution (EAS)','Free radical addition','Electrophilic addition'],correct:1},
+    {q:'Nitration of benzene uses:',a:'HNO₃ + H₂SO₄ (mixed acid) — generates the electrophile NO₂⁺.',choices:['HNO₃ alone','HNO₃ + H₂SO₄','N₂O₄','NH₃ + HNO₃'],correct:1},
+    {q:'In EAS, an ortho/para director:',a:'Has a lone pair or electrons that donate into the ring, activating ortho and para positions.',choices:['Deactivates the ring and directs to meta','Activates ortho and para positions','Deactivates ortho/para but not meta','Has no effect on position'],correct:1},
+    {q:'A meta director in EAS is typically:',a:'An electron-withdrawing group (e.g., –NO₂, –CHO, –COOH).',choices:['An electron-donating group','An electron-withdrawing group','A halogen substituent','An alkyl group'],correct:1},
+    {q:'Friedel-Crafts alkylation uses:',a:'R–Cl + AlCl₃ catalyst — attaches an alkyl group to the benzene ring.',choices:['RCOCl + AlCl₃','RCl + AlCl₃','RBr + FeBr₃','RCl + NaOH'],correct:1}
+  ]}
+];
+
+/* ══ STATE ══ */
+const gameState = {
+  name:{sel:new Set(),mode:'mc',qs:[],idx:0,score:0,answered:false,fcFlipped:false},
+  rxn: {sel:new Set(),mode:'mc',qs:[],idx:0,score:0,answered:false,fcFlipped:false}
+};
+
+/* ══ INIT ══ */
+function init(){
+  buildFGCards();
+  buildRxnLearnCards();
+  buildTopicGrids();
+  const nq=NAME_TOPICS.reduce((s,t)=>s+t.q.length,0);
+  const rq=RXN_TOPICS.reduce((s,t)=>s+t.q.length,0);
+  document.getElementById('total-q').textContent=nq+rq;
+  document.getElementById('name-q-count').textContent=nq;
+  document.getElementById('rxn-q-count').textContent=rq;
+}
+
+function buildFGCards(){
+  const grid=document.getElementById('fg-grid');
+  FG_DATA.forEach(fg=>{
+    const card=document.createElement('div');
+    card.className='fg-card';
+    card.innerHTML=`
+      <div class="fg-label">${fg.label}</div>
+      <div class="fg-name">${fg.name}</div>
+      <div class="fg-suffix">Suffix/prefix: <span style="color:var(--teal-light)">${fg.suffix}</span> &nbsp;|&nbsp; General formula: <span style="color:var(--muted)">${fg.formula}</span></div>
+      <div class="fg-struct">${fg.svgFn()}</div>
+      <div class="fg-desc">${fg.desc}</div>
+      <div class="fg-example">Example: <span>${fg.exName}</span></div>`;
+    grid.appendChild(card);
+  });
+}
+
+function buildRxnLearnCards(){
+  const container=document.getElementById('rxn-learn-cards');
+  const badgeMap={add:'rtb-add',sub:'rtb-sub',elim:'rtb-elim',ox:'rtb-ox',cond:'rtb-cond'};
+  RXN_LEARN.forEach(r=>{
+    const card=document.createElement('div');
+    card.className='rxn-learn-card';
+    card.innerHTML=`
+      <span class="rxn-type-badge ${r.badge}">${r.label}</span>
+      <h3>${r.name}</h3>
+      <p>${r.body}</p>
+      <div class="rxn-equation">${r.eq.replace(/\n/g,'<br>')}</div>
+      ${r.tip?`<div class="rxn-tip">💡 ${r.tip}</div>`:''}`;
+    container.appendChild(card);
+  });
+}
+
+function buildTopicGrids(){
+  buildGrid('name',NAME_TOPICS,'name-topic-grid');
+  buildGrid('rxn',RXN_TOPICS,'rxn-topic-grid');
+}
+
+function buildGrid(type,topics,containerId){
+  const grid=document.getElementById(containerId);
+  topics.forEach(t=>{
+    const card=document.createElement('div');
+    card.className='topic-card';
+    card.id=`${type}-card-${t.id}`;
+    card.innerHTML=`<div class="tc-code tc-name-${type}">${t.id}</div><div class="tc-nm">${t.name}</div><div class="tc-count">${t.q.length} question${t.q.length!==1?'s':''}</div>`;
+    card.onclick=()=>toggleTopic(type,t.id);
+    grid.appendChild(card);
+  });
+}
+
+/* ══ NAVIGATION ══ */
+function openLearn(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('learn-screen').style.display='block';
+}
+function openGame(type){
+  document.getElementById('landing').style.display='none';
+  document.getElementById(`${type}-game`).style.display='block';
+}
+function backToLanding(){
+  ['learn-screen','name-game','rxn-game'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('landing').style.display='block';
+}
+function showSel(type){
+  document.getElementById(`${type}-quiz`).style.display='none';
+  document.getElementById(`${type}-results`).style.display='none';
+  document.getElementById(`${type}-selector`).style.display='block';
+}
+
+/* ══ LEARN TABS ══ */
+function switchTab(id){
+  document.querySelectorAll('.ltab').forEach((t,i)=>{t.classList.remove('active');});
+  document.querySelectorAll('.ltab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const tabs=document.querySelectorAll('.ltab');
+  const map={fg:0,naming:1,reactions:2};
+  tabs[map[id]].classList.add('active');
+}
+
+/* ══ TOPIC SELECTION ══ */
+function toggleTopic(type,id){
+  const s=gameState[type];
+  const card=document.getElementById(`${type}-card-${id}`);
+  if(s.sel.has(id)){s.sel.delete(id);card.classList.remove(`sel-${type}`);}
+  else{s.sel.add(id);card.classList.add(`sel-${type}`);}
+  updateSelUI(type);
+}
+function selAll(type){
+  const topics=type==='name'?NAME_TOPICS:RXN_TOPICS;
+  topics.forEach(t=>{gameState[type].sel.add(t.id);document.getElementById(`${type}-card-${t.id}`).classList.add(`sel-${type}`);});
+  updateSelUI(type);
+}
+function selNone(type){
+  const topics=type==='name'?NAME_TOPICS:RXN_TOPICS;
+  topics.forEach(t=>{gameState[type].sel.delete(t.id);document.getElementById(`${type}-card-${t.id}`).classList.remove(`sel-${type}`);});
+  updateSelUI(type);
+}
+function updateSelUI(type){
+  const n=gameState[type].sel.size;
+  document.getElementById(`${type}-sel-count`).textContent=n+' topic'+(n!==1?'s':'')+' selected';
+  document.getElementById(`${type}-start-btn`).disabled=n===0;
+}
+
+/* ══ MODE ══ */
+function setMode(type,mode){
+  gameState[type].mode=mode;
+  const p=type==='name'?'nm':'rm';
+  document.getElementById(`${p}-mc`).className='mode-btn'+(mode==='mc'?` active-${type}`:'');
+  document.getElementById(`${p}-fc`).className='mode-btn'+(mode==='fc'?` active-${type}`:'');
+}
+
+/* ══ QUIZ FLOW ══ */
+function buildQs(type){
+  const topics=type==='name'?NAME_TOPICS:RXN_TOPICS;
+  let pool=[];
+  topics.filter(t=>gameState[type].sel.has(t.id)).forEach(t=>{
+    t.q.forEach(q=>pool.push({...q,topicId:t.id,topicName:t.name}));
+  });
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  return pool;
+}
+function startQuiz(type){
+  const s=gameState[type];
+  s.qs=buildQs(type);s.idx=0;s.score=0;s.answered=false;s.fcFlipped=false;
+  document.getElementById(`${type}-selector`).style.display='none';
+  document.getElementById(`${type}-results`).style.display='none';
+  document.getElementById(`${type}-quiz`).style.display='block';
+  renderQ(type);
+}
+function renderQ(type){
+  const s=gameState[type];
+  if(s.idx>=s.qs.length){showResults(type);return;}
+  s.answered=false;s.fcFlipped=false;
+  const q=s.qs[s.idx];
+  document.getElementById(`${type}-pb`).style.width=(s.idx/s.qs.length*100)+'%';
+  document.getElementById(`${type}-qmeta`).textContent=q.topicId+' — '+q.topicName;
+  document.getElementById(`${type}-qtext`).textContent=q.q;
+  document.getElementById(`${type}-feedback`).style.display='none';
+  document.getElementById(`${type}-next`).style.display='none';
+  document.getElementById(`${type}-score-nav`).textContent=s.score+' / '+s.idx;
+  if(s.mode==='mc')renderMC(type,q);
+  else renderFC(type,q);
+}
+function renderMC(type,q){
+  const area=document.getElementById(`${type}-choices-area`);
+  area.innerHTML='<div class="choices"></div>';
+  const cl=area.querySelector('.choices');
+  q.choices.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='choice-btn';b.textContent=c;
+    b.onclick=()=>pick(type,i,q);
+    cl.appendChild(b);
+  });
+}
+function pick(type,i,q){
+  const s=gameState[type];if(s.answered)return;s.answered=true;
+  const btns=document.querySelectorAll(`#${type}-choices-area .choice-btn`);
+  btns.forEach((b,idx)=>{b.disabled=true;if(idx===q.correct)b.classList.add('correct');else if(idx===i&&i!==q.correct)b.classList.add('wrong');});
+  const fb=document.getElementById(`${type}-feedback`);
+  if(i===q.correct){s.score++;fb.className='feedback-box fb-correct';fb.textContent='✓ '+q.a;}
+  else{fb.className='feedback-box fb-wrong';fb.textContent='✗ '+q.a;}
+  fb.style.display='block';
+  document.getElementById(`${type}-score-nav`).textContent=s.score+' / '+(s.idx+1);
+  document.getElementById(`${type}-next`).style.display='inline-block';
+}
+function renderFC(type,q){
+  const area=document.getElementById(`${type}-choices-area`);
+  area.innerHTML=`
+    <div class="fc-card" onclick="flipFC('${type}')">
+      <p style="font-size:14px;color:var(--muted);">${q.q}</p>
+      <p class="fc-hint">Tap to reveal answer</p>
+      <div class="fc-answer" id="${type}-fc-ans">${q.a}</div>
+    </div>
+    <div class="fc-btns" id="${type}-fc-btns">
+      <button class="fc-btn fc-got" onclick="fcRate('${type}',true)">Got it ✓</button>
+      <button class="fc-btn fc-miss" onclick="fcRate('${type}',false)">Still learning</button>
+    </div>`;
+}
+function flipFC(type){
+  const s=gameState[type];if(s.fcFlipped)return;s.fcFlipped=true;
+  document.getElementById(`${type}-fc-ans`).style.display='block';
+  document.getElementById(`${type}-fc-btns`).style.display='flex';
+}
+function fcRate(type,correct){
+  const s=gameState[type];if(s.answered)return;s.answered=true;
+  if(correct)s.score++;
+  document.getElementById(`${type}-score-nav`).textContent=s.score+' / '+(s.idx+1);
+  document.getElementById(`${type}-fc-btns`).style.display='none';
+  document.getElementById(`${type}-next`).style.display='inline-block';
+}
+function nextQ(type){gameState[type].idx++;renderQ(type);}
+function showResults(type){
+  const s=gameState[type];
+  document.getElementById(`${type}-quiz`).style.display='none';
+  document.getElementById(`${type}-results`).style.display='block';
+  const pct=Math.round(s.score/s.qs.length*100);
+  const ring=document.getElementById(`${type}-rpct`);
+  ring.textContent=pct+'%';
+  ring.className='result-pct '+(pct>=80?'rp-great':pct>=50?'rp-ok':'rp-low');
+  document.getElementById(`${type}-rtitle`).textContent=pct>=80?'Great work!':pct>=50?'Good effort!':'Keep practicing!';
+  document.getElementById(`${type}-rmsg`).textContent=`You answered ${s.score} of ${s.qs.length} correctly.`;
+  document.getElementById(`${type}-rc`).textContent=s.score;
+  document.getElementById(`${type}-rw`).textContent=s.qs.length-s.score;
+  document.getElementById(`${type}-rp`).textContent=pct+'%';
+}
+
+init();
+</script>
+</body>
+</html>
